@@ -220,6 +220,11 @@ def matching(node_in_bin1, ebd_dic, sim_result, node_map, toBeMergedBlocks):
         if match_bb1 != -1 and match_bb2 != -1:
             bb_matching_pair.append([match_bb1, match_bb2])
 
+    matched_pairs.extend(
+        [non_matched_to_global_dict1[first], non_matched_to_global_dict2[second]]
+        for first, second in bb_matching_pair
+    )
+
     inserted = []
     deleted = []
 
